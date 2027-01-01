@@ -1,0 +1,42 @@
+{
+  "posts": {
+    "table": "posts",
+    "soft_delete": true,
+    "indexes": [{ "columns": ["author_id"] }],
+    "schema": {
+      "title": { "type": "string", "required": true, "searchable": true },
+      "slug": { "type": "string", "unique": true },
+      "body": { "type": "text" },
+      "status": { "type": "string", "default": "draft", "enum": ["draft", "published"] },
+      "author_id": { "type": "uuid" }
+    },
+    "access": {
+      "fetch": [{ "role": "*" }],
+      "search": [{ "role": "*" }],
+      "count": [{ "role": "*" }],
+      "exists": [{ "role": "*" }],
+      "create": [{ "role": "user" }, { "role": "admin" }],
+      "update": [{ "role": "admin" }, { "role": "user", "condition": "author_id = {user_id}" }],
+      "upsert": [{ "role": "admin" }],
+      "delete": [{ "role": "admin" }, { "role": "user", "condition": "author_id = {user_id}" }],
+      "destroy": [{ "role": "admin" }],
+      "restore": [{ "role": "admin" }]
+    }
+  },
+  "todos": {
+    "table": "todos",
+    "indexes": [{ "columns": ["author_id"] }],
+    "schema": {
+      "text": { "type": "string", "required": true },
+      "done": { "type": "boolean", "default": false },
+      "author_id": { "type": "uuid" }
+    },
+    "access": {
+      "fetch": [{ "role": "user", "condition": "author_id = {user_id}" }],
+      "count": [{ "role": "admin" }],
+      "create": [{ "role": "user" }, { "role": "admin" }],
+      "update": [{ "role": "user", "condition": "author_id = {user_id}" }],
+      "destroy": [{ "role": "admin" }]
+    }
+  }
+}

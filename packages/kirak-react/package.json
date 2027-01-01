@@ -1,0 +1,52 @@
+{
+  "name": "kirak-react",
+  "version": "0.3.0",
+  "description": "React hooks for the kirak client - KirakProvider, useSession, useUser, useApi, useMutation.",
+  "license": "MIT",
+  "author": "Sizmic Labs Private Limited",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kirak-io/kirak-js.git",
+    "directory": "packages/kirak-react"
+  },
+  "homepage": "https://github.com/kirak-io/kirak-js/tree/main/packages/kirak-react#readme",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "kirak": ">=0.5.0",
+    "react": ">=18"
+  },
+  "keywords": [
+    "kirak",
+    "react",
+    "react-native",
+    "hooks",
+    "sdk",
+    "client"
+  ],
+  "devDependencies": {
+    "@testing-library/react": "^16.0.1",
+    "@types/react": "^18.3.12",
+    "@types/react-test-renderer": "^18.3.0",
+    "happy-dom": "^20.14.5",
+    "kirak": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-test-renderer": "^18.3.1"
+  }
+}

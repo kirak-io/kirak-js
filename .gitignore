@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+
+# harness-generated, not source
+test-app/migrations/
+test-app/models_snapshot.json
+test-app/.kirak/
+test-app/logs/
+test-app/_storage/
+test-app/**/__pycache__/
+
+# scratch demo page used for manual/visual SDK testing, not part of the package
+demo/
+*.log
+
+# defensive: if `kirak db init` is ever run from the repo root by mistake instead of
+# test-app/, don't let its output get committed
+/migrations/
+/models_snapshot.json

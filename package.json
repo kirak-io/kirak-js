@@ -1,0 +1,33 @@
+{
+  "name": "kirak-js",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kirak client for JavaScript and TypeScript apps. Dart lives in kirak-io/kirak-flutter.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/kirak-io/kirak-js.git" },
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspaces --if-present && npm run test:types",
+    "lint": "eslint .",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:types": "tsc -p test/types/registered && tsc -p test/types/explicit",
+    "test:integration": "vitest run --project integration --passWithNoTests",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.9",
+    "@types/node": "^22.9.0",
+    "@vitest/coverage-v8": "^2.1.4",
+    "eslint": "^9.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0",
+    "vitest": "^2.1.4"
+  }
+}

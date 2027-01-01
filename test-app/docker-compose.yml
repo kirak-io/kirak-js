@@ -1,0 +1,74 @@
+# MySQL for the kirak-js integration harness. Data is tmpfs (wiped on stop).
+# Started/stopped by test/harness/globalSetup.ts.
+#
+# The `app` service (below `mysql`) is NOT part of that harness - it's gated behind the
+# "app" Compose profile so the harness's own `docker compose up -d` (no --profile flag)
+# never starts it, which would otherwise fight the harness's own uvicorn for port 8799.
+# Run `docker compose --profile app up` for one-command manual/interactive testing instead
+# of the multi-step manual boot in README.md.
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: testroot
+      MYSQL_DATABASE: kirak_sdk_test
+      MYSQL_USER: kirak
+      MYSQL_PASSWORD: kirak_test_pw
+    ports:
+      - "3307:3306"
+    healthcheck:
+      # Query over TCP as the app's own user/db: only passes once the datadir
+      # init finishes, the entrypoint has created kirak/kirak_sdk_test, and the
+      # real server (not the socket-only bootstrap server) is accepting network
+      # connections. `mysqladmin ping` on the socket passes too early here.
+      test:
+        [
+          "CMD",
+          "mysql",
+          "-h",
+          "127.0.0.1",
+          "-ukirak",
+          "-pkirak_test_pw",
+          "kirak_sdk_test",
+          "-e",
+          "SELECT 1",
+        ]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+    tmpfs:
+      - /var/lib/mysql
+
+  app:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8799:8799"
+    # The database host and port differ from kirak.json's (which are for processes outside
+    # Docker): entrypoint.sh points the container at mysql:3306 itself.
+    environment:
+      DB_PASSWORD: kirak_test_pw
+      KIRAK_AUTH_JWT_SECRET_KEY: test-secret-key-must-be-at-least-32-bytes!!
+      KIRAK_AUTH_VERIFICATION_KEY: j9gWlg5yDPtMJ-XcbchpZna0PfKhpJVvzjctWpPEOhA=
+    volumes:
+      - .:/app
+    healthcheck:
+      # Without this, Compose treats "container is running" as healthy, so `--wait`
+      # returns while entrypoint.sh is still migrating and uvicorn isn't
+      # up yet - confirmed by a 500 on the very first request right after `--wait` returned.
+      # No curl in python:3.11-slim, so use Python itself to make the request.
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8799/posts/fetch', timeout=3)",
+        ]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 10s

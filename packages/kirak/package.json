@@ -1,0 +1,53 @@
+{
+  "name": "kirak",
+  "version": "0.5.0",
+  "description": "JavaScript and TypeScript client for a deployed Kirak backend - session-aware auth plus a generic api() call reaching every endpoint.",
+  "license": "MIT",
+  "author": "Sizmic Labs Private Limited",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kirak-io/kirak-js.git",
+    "directory": "packages/kirak"
+  },
+  "homepage": "https://github.com/kirak-io/kirak-js/tree/main/packages/kirak#readme",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "kirak": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "kirak",
+    "sdk",
+    "client",
+    "backend",
+    "baas",
+    "typescript",
+    "js"
+  ]
+}

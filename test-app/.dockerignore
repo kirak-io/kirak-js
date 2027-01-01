@@ -1,0 +1,5 @@
+migrations/
+models_snapshot.json
+_storage/
+__pycache__/
+*.log

@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a bug in the SDK
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security problem?** Do not file a public issue. Email **security@kirak.io**.
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - kirak
+        - kirak-react
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Framework and runtime
+      placeholder: "e.g. Next.js 15, Node 22"
+    validations:
+      required: true
+
+  - type: input
+    id: backend
+    attributes:
+      label: Kirak version of the backend
+      placeholder: "e.g. 1.1.2"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code that shows it. Remove tokens and keys.
+      render: ts
+    validations:
+      required: true
